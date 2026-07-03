@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adhesión PPDTE - IAPOS</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family: Arial, sans-serif; }
+        .header { background-color: #0056b3; color: white; padding: 15px; text-align: center; }
+        .header p { margin: 5px 0 10px 0; font-size: 0.9em; }
+        .btn-imprimir { background-color: #ffc107; color: #333; font-weight: bold; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 1em; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        .btn-imprimir:hover { background-color: #e0a800; }
+        iframe { width: 100%; height: calc(100% - 90px); border: none; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <strong>Documento de Adhesión PPDTE - IAPOS</strong>
+        <p>Complete los campos directamente sobre el documento. Al finalizar, haga clic en el botón para imprimir.</p>
+        <button class="btn-imprimir" onclick="imprimirDocumento()">🖨️ Imprimir Formulario</button>
+    </div>
+
+    <iframe id="pdfFrame" src="Acta_Adhesion_IAPOS.pdf"></iframe>
+
+    <script>
+        function imprimirDocumento() {
+            const frame = document.getElementById('pdfFrame');
+            // Esta orden obliga al navegador a abrir el menú de impresión específicamente para el PDF
+            frame.contentWindow.print();
+        }
+    </script>
+
+</body>
+</html>
